@@ -2,8 +2,8 @@
 MyInventory-G4
 Author: Jay Daniels, Matt Iossa, Erick Semones
 Date: 12/01/2026
-Desc: Handles saving and loading inventory data from 
-files.
+Desc: Class file handles user interface (console menus) 
+and ties the other three classes together.
 */
 
 import java.util.ArrayList;
@@ -45,6 +45,42 @@ public class Main {
 
     // add new product to inventory
     public static void addProduct() {
-        
+        // asdf
     }
+
+    // display all products in inventory
+    public static void viewInventory() {
+        // asdf
+    }
+    
+    // update stock quantity
+    public static void updateStock() {
+        // asdf
+    }
+
+    // search for a product using its ID
+    public static void searchProduct() {
+        // asdf
+    }
+
+    // display products with low stock
+    public static void displayLowStock() {
+        // asdf
+    }
+
+    // input validation
+
+    // get valid number from user input
+    public static int getIntInput(String prompt) {
+        return 0;
+    }
+
+    // get valid double from user input
+    public static double getDoubleInput(String prompt) {
+        return 0.0;
+    }
+
+
+
+
 }
