@@ -1,12 +1,22 @@
 /*
-MyInventory-G4
+FileHandler.java
 Author: Erick Semones
 Date: 12/01/2026
-Desc: Handles saving and loading inventory data from 
-files.
+Desc: This class handles file input and output operations 
+for inventory manager system. 
+
+Responsibitilities:
+- Save data to CSV file.
+- Load data from CSV file.
 */
 
 import java.util.ArrayList;
+import java.io.File;
+import java.io.FileWriter; 
+import java.io.PrintWriter;
+import java.io.IOException; 
+import java.io.FileNotFoundException;
+import java.util.Scanner;  
 
 public class FileHandler {
     
