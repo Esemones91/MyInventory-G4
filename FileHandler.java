@@ -2,7 +2,7 @@
 /*
 FileHandler.java
 Author: Erick Semones
-Date: 12/01/2026
+Date: 12/18/2026
 Desc: This class handles file input and output operations
 for inventory manager system.
 
@@ -10,6 +10,8 @@ Responsibilities:
 - Save data to CSV file.
 - Load data from CSV file.
 */
+
+package groupproject;
 
 import java.util.ArrayList;
 import java.io.File;
