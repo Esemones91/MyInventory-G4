@@ -85,11 +85,12 @@ public class Product {
     // To string. Will need to be formatted 
     @Override
     public String toString() {
-        return "";
+         return String.format("ID: %-6s | Name: %-15s | Category: %-12s | Price: $%.2f | Qty: %d",
+                id, name, category, price, quantity);
     }
 
     // Returns the product as CSV
     public String toCSV() {
-        return "";
+        return id + "," + name + "," + category + "," + price + "," + quantity;
     }
 }
