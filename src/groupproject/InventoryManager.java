@@ -17,19 +17,23 @@ public class InventoryManager {
     
     private ArrayList<Product> products;
     
-    // Creates an empty inventory
-    public InventoryManager(ArrayList<Product> products) {
-        this.products = new ArrayList<Product>(products);
+// Creates an empty inventory
+    public InventoryManager() {
+        products = new ArrayList<Product>();
     }
-    
+
     // Creates inventory with an existing list of products
     public InventoryManager(ArrayList<Product> products) {
-        this.products = products;
+        this.products = new ArrayList<Product>(products);
     }
     
     // Adds product to inventory
     public void addProduct(Product p) {
         products.add(p);
+    }
+    // Returns List of Products
+    public ArrayList<Product> getProducts() {
+    return products;
     }
     
     // Removes a product from the inventory using its ID
