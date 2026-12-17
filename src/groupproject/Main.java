@@ -7,6 +7,7 @@ Desc: Class file handles user interface (console menus)
 and ties the other three classes together.
 */
 
+
 package groupproject;
 
 import java.util.ArrayList;
@@ -23,7 +24,6 @@ public class Main {
     // Main constructor
     public Main() {
 
-        // Initialize objects
         fileHandler = new FileHandler();
         scan = new Scanner(System.in);
         filename = "inventory.csv";
@@ -32,16 +32,14 @@ public class Main {
         ArrayList<Product> products =
                 fileHandler.loadFromFile(filename);
 
-        // Handle an empty or unavailable inventory
         if (products == null) {
             products = new ArrayList<>();
         }
 
-        // Initialize inventory with loaded products
         inventory = new InventoryManager(products);
     }
 
-    // Main method - program entry point
+    // Main method
     public static void main(String[] args) {
         Main program = new Main();
         program.run();
@@ -96,7 +94,7 @@ public class Main {
             "Thank you for using Inventory Manager.");
     }
 
-    // Display menu method
+    // Display menu
     private void displayMenu() {
 
         System.out.println("\n====== INVENTORY MANAGER ======");
@@ -108,7 +106,7 @@ public class Main {
         System.out.println("6. Save & Exit");
     }
 
-    // Add new product to inventory
+    // Add new product
     private void addProduct() {
 
         System.out.println("\n--- Add New Item ---");
@@ -116,13 +114,11 @@ public class Main {
         System.out.print("Enter product ID: ");
         String id = scan.nextLine().trim();
 
-        // Validate ID
         if (id.isEmpty()) {
             System.out.println("Error: Product ID cannot be empty.");
             return;
         }
 
-        // Check for duplicate IDs
         if (inventory.findProductById(id) != null) {
             System.out.println(
                 "Error: A product with this ID already exists.");
@@ -139,7 +135,6 @@ public class Main {
 
         int quantity = readInt("Enter product quantity: ");
 
-        // Validate product information
         if (name.isEmpty() || category.isEmpty()
                 || price < 0 || quantity < 0) {
 
@@ -148,7 +143,6 @@ public class Main {
             return;
         }
 
-        // Create and add new product
         Product product =
                 new Product(id, name, category, price, quantity);
 
@@ -164,16 +158,28 @@ public class Main {
 
         ArrayList<Product> products = inventory.getProducts();
 
-        // Check whether the list is empty
+        System.out.println("Products found: " + products.size());
+
         if (products.isEmpty()) {
             System.out.println("Inventory is currently empty.");
             return;
         }
 
-        for (Product product : products) {
-            System.out.println(product);
+        // Display each product
+        for (int i = 0; i < products.size(); i++) {
+
+            Product product = products.get(i);
+
+            System.out.println("Product ID: " + product.getId());
+            System.out.println("Name: " + product.getName());
+            System.out.println("Category: " + product.getCategory());
+            System.out.println("Price: " + product.getPrice());
+            System.out.println("Quantity: " + product.getQuantity());
+
+            System.out.println("----------------------");
         }
 
+        // Display total inventory value
         System.out.printf(
             "Total Inventory Value: $%.2f%n",
             inventory.calculateTotalValue());
@@ -189,7 +195,6 @@ public class Main {
 
         Product product = inventory.findProductById(id);
 
-        // Check whether product exists
         if (product == null) {
             System.out.println("Product not found.");
             return;
@@ -201,7 +206,6 @@ public class Main {
         int amount = readInt(
             "Enter quantity to add (positive) or remove (negative): ");
 
-        // Prevent negative stock quantity
         if (product.getQuantity() + amount < 0) {
             System.out.println("Error: Insufficient stock.");
             return;
@@ -224,7 +228,6 @@ public class Main {
 
         Product product = inventory.findProductById(id);
 
-        // Check whether product exists
         if (product != null) {
             System.out.println("Product found:");
             System.out.println(product);
@@ -233,7 +236,7 @@ public class Main {
         }
     }
 
-    // Display products below stock threshold
+    // Display low stock products
     private void displayLowStock() {
 
         System.out.println("\n--- Low Stock Alert ---");
@@ -241,7 +244,6 @@ public class Main {
         int threshold =
                 readInt("Enter low stock threshold: ");
 
-        // Check whether threshold is negative
         if (threshold < 0) {
             System.out.println(
                 "Error: Threshold cannot be negative.");
@@ -251,7 +253,6 @@ public class Main {
         ArrayList<Product> lowStock =
                 inventory.getLowStockItems(threshold);
 
-        // Check whether products have low stock
         if (lowStock.isEmpty()) {
             System.out.println(
                 "No products below specified threshold.");
@@ -265,7 +266,7 @@ public class Main {
         }
     }
 
-    // Save inventory and exit program
+    // Save inventory and exit
     private void saveAndExit() {
 
         System.out.println("\nSaving Inventory...");
@@ -276,7 +277,7 @@ public class Main {
         System.out.println("Inventory saved.");
     }
 
-    // Read and validate integer input
+    // Read integer input
     private int readInt(String prompt) {
 
         while (true) {
@@ -295,7 +296,7 @@ public class Main {
         }
     }
 
-    // Read and validate decimal input
+    // Read decimal input
     private double readDouble(String prompt) {
 
         while (true) {
@@ -308,7 +309,6 @@ public class Main {
                 double value =
                         Double.parseDouble(input.trim());
 
-                // Check for finite, nonnegative value
                 if (Double.isFinite(value) && value >= 0) {
                     return value;
                 }
@@ -324,3 +324,4 @@ public class Main {
         }
     }
 }
+
